@@ -1,0 +1,86 @@
+replicaCount: 3
+
+image:
+  repository: ""  # Set to ECR URL
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+env:
+  NODE_ENV: production
+  PORT: "4000"
+  ENABLE_WORKERS: "true"
+  ENABLE_CRON: "true"
+  ENABLE_KAFKA: "true"
+
+secrets:
+  DATABASE_URL: ""
+  REDIS_URL: ""
+  JWT_SECRET: ""
+  JWT_REFRESH_SECRET: ""
+  STRIPE_SECRET_KEY: ""
+  STRIPE_WEBHOOK_SECRET: ""
+  AWS_ACCESS_KEY_ID: ""
+  AWS_SECRET_ACCESS_KEY: ""
+  SMTP_HOST: ""
+  SMTP_USER: ""
+  SMTP_PASS: ""
+
+service:
+  type: ClusterIP
+  port: 4000
+
+ingress:
+  enabled: true
+  className: nginx
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    nginx.ingress.kubernetes.io/proxy-body-size: "100m"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
+    nginx.ingress.kubernetes.io/websocket-services: ashare-backend
+  hosts:
+    - host: api.ashare.io
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: ashare-api-tls
+      hosts:
+        - api.ashare.io
+
+resources:
+  api:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      cpu: "1"
+      memory: 1Gi
+  worker:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      cpu: "2"
+      memory: 2Gi
+
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 20
+  targetCPUUtilization: 70
+  targetMemoryUtilization: 80
+
+worker:
+  replicaCount: 2
+  tolerations:
+    - key: workload
+      value: media
+      effect: NoSchedule
+  nodeSelector:
+    role: media-processing
+
+healthCheck:
+  path: /health
+  initialDelaySeconds: 15
+  periodSeconds: 10
+  failureThreshold: 3

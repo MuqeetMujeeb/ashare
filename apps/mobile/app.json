@@ -1,0 +1,47 @@
+{
+  "expo": {
+    "name": "Ashare",
+    "slug": "ashare",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "scheme": "ashare",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0a0a1a"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "io.ashare.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Ashare needs camera access to record video clips for your projects.",
+        "NSMicrophoneUsageDescription": "Ashare needs microphone access to record audio with your video clips.",
+        "NSPhotoLibraryUsageDescription": "Ashare needs photo library access to import existing videos."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0a0a1a"
+      },
+      "package": "io.ashare.app",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_EXTERNAL_STORAGE"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Ashare to access your camera for recording video clips.",
+          "microphonePermission": "Allow Ashare to access your microphone for audio recording.",
+          "recordAudioAndroid": true
+        }
+      ]
+    ]
+  }
+}

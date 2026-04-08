@@ -1,0 +1,139 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+jspm_packages/
+.npm
+.eslintcache
+.stylelintcache
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+*.precompiled
+*.tsbuildinfo
+lib-cov
+coverage
+.nyc_output
+.turbo/
+
+# Environment
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.*.local
+!.env.example
+
+# IDE - VS Code
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/settings.json
+
+# IDE - IntelliJ
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Terraform
+infra/terraform/.terraform/
+infra/terraform/*.tfstate
+infra/terraform/*.tfstate.*
+infra/terraform/*.tfplan
+*.tfvars
+*.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Docker
+*.pid
+.docker
+
+# Mobile
+apps/mobile/ios/Pods/
+apps/mobile/ios/build/
+apps/mobile/android/.gradle/
+apps/mobile/android/app/build/
+apps/mobile/android/build/
+apps/mobile/android/local.properties
+apps/mobile/vendor/bundle/
+ios/DerivedData/
+*.xcworkspace/
+*.xcodeproj/
+
+# Desktop
+apps/desktop/release/
+apps/desktop/out/
+
+# Local Data Stores
+minio-data/
+kafka-data/
+zookeeper-data/
+redis-data/
+postgres-data/
+mongodb-data/
+dump.rdb
+
+# Testing
+e2e/test-results/
+e2e/playwright-report/
+e2e/blob-report/
+e2e/playwright/.cache/
+
+# Python (if applicable)
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+.env/
+build/
+develop-eggs/
+downloads/
+eggs/
+.eggs/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Miscellaneous
+.history/
+.cache/
+.temp/
+temp/
+tmp/
